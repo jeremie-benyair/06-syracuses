@@ -4,6 +4,7 @@
 # imports
 from plotly.graph_objects import Scatter, Figure
 
+
 ### NE PAS MODIFIER ###
 def syr_plot(lsyr):
     title = "Syracuse" + " (n = " + str(lsyr[0]) + " )"
@@ -23,64 +24,42 @@ def syr_plot(lsyr):
 #######################
 
 def syracuse_l(n):
-    """retourne la suite de Syracuse de source n
-
-    Args:
-        n (int): la source de la suite
-
-    Returns:
-        list: la suite de Syracuse de source n
-    """
-
-    # votre code ici 
-    l = [ ]
+    u0=n
+    l = [ u0]
+    while u0 !=1:
+        if u0%2==0:
+            u0=u0/2
+            l.append(u0)
+        else:
+            u0=3*u0+1
+            l.append(u0)
     return l
 
 def temps_de_vol(l):
-    """Retourne le temps de vol d'une suite de Syracuse
+    for k in range(len(l)):
+        if l[k]==1:
+            return k 
+   
 
-    Args:
-        l (list): la suite de Syracuse
 
-    Returns:
-        int: le temps de vol
-    """
-    
-    # votre code ici
-
-    n = 0
-    return n
 
 def temps_de_vol_en_altitude(l):
-    """Retourne le temps de vol en altitude d'une suite de Syracuse
+    u_0=l[0]
+    for k in range(len(l)-1):
+        if l[k+1]<u_0:
+            return k 
+           
 
-    Args:
-        l (list): la suite de Syracuse
-
-    Returns:
-        int: le temps de vol en altitude
-    """
-
-    # votre code ici
-
-    n = 0
-    return n
+        
+    
 
 
 def altitude_maximale(l):
-    """retourne l'altitude maximale d'une suite de Syracuse
+    return max(l)
 
-    Args:
-        l (list): la suite de Syracuse
-
-    Returns:
-        int: l'altitude maximale
-    """
+   
     
-    # votre code ici
     
-    n = 0
-    return n
 
 
 #### Fonction principale
@@ -98,3 +77,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    
